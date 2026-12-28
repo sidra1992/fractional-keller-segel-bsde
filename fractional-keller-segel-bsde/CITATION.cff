@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "A deep BSDE method for time- and space-fractional Keller-Segel equations in high dimensions"
+authors:
+  - family-names: "Deng"
+    given-names: "Weihua"
+    affiliation: "School of Mathematics and Statistics, State Key Laboratory of Natural Product Chemistry, Lanzhou University"
+  - family-names: "Kayani"
+    given-names: "Sidra Abid"
+    affiliation: "School of Mathematics and Statistics, State Key Laboratory of Natural Product Chemistry, Lanzhou University"
+  - family-names: "Shi"
+    given-names: "Yongtao"
+    affiliation: "School of Mathematics and Statistics, State Key Laboratory of Natural Product Chemistry, Lanzhou University"
+  - family-names: "Wang"
+    given-names: "Fan"
+    affiliation: "School of Mathematics and Statistics, State Key Laboratory of Natural Product Chemistry, Lanzhou University"
+  - family-names: "Wang"
+    given-names: "Zizhuo"
+    affiliation: "School of Mathematics and Statistics, State Key Laboratory of Natural Product Chemistry, Lanzhou University"
+repository-code: "https://github.com/sidra1992/fractional-keller-segel-bsde"
+license: MIT
+type: software
+preferred-citation:
+  type: article
+  title: "A deep BSDE method for time- and space-fractional Keller-Segel equations in high dimensions"
+  authors:
+    - family-names: "Deng"
+      given-names: "Weihua"
+      affiliation: "School of Mathematics and Statistics, State Key Laboratory of Natural Product Chemistry, Lanzhou University"
+    - family-names: "Kayani"
+      given-names: "Sidra Abid"
+      affiliation: "School of Mathematics and Statistics, State Key Laboratory of Natural Product Chemistry, Lanzhou University"
+    - family-names: "Shi"
+      given-names: "Yongtao"
+      affiliation: "School of Mathematics and Statistics, State Key Laboratory of Natural Product Chemistry, Lanzhou University"
+    - family-names: "Wang"
+      given-names: "Fan"
+      affiliation: "School of Mathematics and Statistics, State Key Laboratory of Natural Product Chemistry, Lanzhou University"
+    - family-names: "Wang"
+      given-names: "Zizhuo"
+      affiliation: "School of Mathematics and Statistics, State Key Laboratory of Natural Product Chemistry, Lanzhou University"
+  journal: "CSIAM Transactions on Applied Mathematics"
+  year: 2026
+  status: submitted

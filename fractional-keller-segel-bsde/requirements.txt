@@ -1,0 +1,4 @@
+torch>=2.5          # training scripts only
+numpy>=2.0
+scipy>=1.16
+matplotlib>=3.10    # figures.py only

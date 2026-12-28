@@ -1,0 +1,125 @@
+Settings for all runs of the paper
+"A deep BSDE method for time- and space-fractional Keller-Segel equations in high dimensions"
+
+run.py and reference.py have a block of settings at their top.  For a run, set the values listed below in that
+block and run the script from the folder that contains this file, for example
+
+    python run.py
+
+Settings that are not listed keep their default value; the defaults are the values of the paper (METHOD = "ours",
+alpha = 0.4, gamma = 0.75, kappa = 0.5, delta = 1e-2, 50,000 iterations, seed 42).  GAMMA = 1 gives the classical
+Laplacian; the output file names then contain "classical" in place of "frac0.75".
+
+Each training run writes a .npz file (errors and profiles) and a .pt file (network weights).  The .npz files of
+all runs of the paper are in results/ and mcfpinn/results/; the file names below are those files.  A new run
+writes a file of the same name to new_results/ (MC-fPINN: new_results/mcfpinn/, reference solutions:
+new_results/), so the files of the paper are never overwritten.  The run times are those of the saved runs on
+one vGPU with 32 GB of memory.  Tables, figures and sections are numbered as in the paper.
+
+
+== Tables and figures from the saved runs (no training, a CPU is enough) ==
+
+python tables.py       Tables 1-12
+                       (FOLDER = "new_results" at the top of tables.py: the tables of your own runs)
+python figures.py      Figures 3-32
+
+
+== Section 3.2: benchmark without chemotaxis and source (Table 2; Figures 3-8) ==
+
+run.py with TEST = "benchmark" and
+    DIM = 1                    results/bench_frac0.75_d1_s50000_rt1.5_hardic.npz      (about 2.5 h)
+    DIM = 100                  results/bench_frac0.75_d100_s50000_rt1.5_hardic.npz    (about 3.0 h)
+    DIM = 500                  results/bench_frac0.75_d500_s50000_rt1.5_hardic.npz    (about 4.2 h)
+    DIM = 1,   GAMMA = 1       results/bench_classical_d1_s50000_rt1.5_hardic.npz
+    DIM = 100, GAMMA = 1       results/bench_classical_d100_s50000_rt1.5_hardic.npz
+    DIM = 500, GAMMA = 1       results/bench_classical_d500_s50000_rt1.5_hardic.npz
+
+
+== Section 3.3: equation without source, f = 0, kappa = 0.5 (Table 3; Figures 9-20) ==
+
+Spectral reference solutions (NumPy, a few seconds on a CPU).  reference.py also prints the checks of Section 3.3:
+the change with half the time steps, and for DIM = 1 the value for kappa = 0 against the exact solution (3.2).
+
+reference.py
+    DIM = 1, GAMMA = 0.75      results/reference_ks1d.npz             P(T,0) = 0.6694
+    DIM = 1, GAMMA = 1         results/reference_ks1d_classical.npz   P(T,0) = 0.6810
+    DIM = 2, GAMMA = 0.75      new_results/reference_ks2d.npz         P(T,0) = 0.6163
+    DIM = 2, GAMMA = 1         new_results/reference_ks2d_classical.npz   P(T,0) = 0.6273
+    (for d = 2 the paper uses the reference saved in the _vs_reference.npz files of Section 3.3 below)
+
+Our method.  For DIM = 2 the reference is computed inside the run and the result is compared with it.
+
+run.py with TEST = "free" and
+    DIM = 1                    results/ks_free_frac0.75_d1_a0.4_k0.5_s50000_rt1.5_hardic.npz    (about 1.9 h)
+    DIM = 2                    results/ks_free_frac0.75_d2_a0.4_k0.5_s50000_rt1.5_hardic.npz (+ _vs_reference.npz)  (about 2.3 h)
+    DIM = 100                  results/ks_free_frac0.75_d100_a0.4_k0.5_s50000_rt1.5_hardic.npz  (about 2.5 h)
+    DIM = 500                  results/ks_free_frac0.75_d500_a0.4_k0.5_s50000_rt1.5_hardic.npz  (about 3.0 h)
+    DIM = 1,   GAMMA = 1       results/ks_free_classical_d1_a0.4_k0.5_s50000_rt1.5_hardic.npz
+    DIM = 2,   GAMMA = 1       results/ks_free_classical_d2_a0.4_k0.5_s50000_rt1.5_hardic.npz (+ _vs_reference.npz)
+    DIM = 100, GAMMA = 1       results/ks_free_classical_d100_a0.4_k0.5_s50000_rt1.5_hardic.npz
+    DIM = 500, GAMMA = 1       results/ks_free_classical_d500_a0.4_k0.5_s50000_rt1.5_hardic.npz
+
+MC-fPINN (Guo et al. 2022), the reference for d = 100 and 500.  For d = 2 the spectral reference is computed inside
+the run.  0.8 to 1.7 hours per run.
+
+run.py with METHOD = "mcfpinn", TEST = "free" and
+    DIM = 1                    mcfpinn/results/mcpinn_free_frac0.75_d1_a0.4_k0.5_rt1.5_s50000_unb.npz
+    DIM = 2                    mcfpinn/results/mcpinn_free_frac0.75_d2_a0.4_k0.5_rt1.5_s50000_unb.npz (+ _vs_reference.npz)
+    DIM = 100                  mcfpinn/results/mcpinn_free_frac0.75_d100_a0.4_k0.5_rt1.5_s50000_unb.npz
+    DIM = 500                  mcfpinn/results/mcpinn_free_frac0.75_d500_a0.4_k0.5_rt1.5_s50000_unb.npz
+    DIM = 1,   GAMMA = 1       mcfpinn/results/mcpinn_free_classical_d1_a0.4_k0.5_rt1.5_s50000_unb.npz
+    DIM = 2,   GAMMA = 1       mcfpinn/results/mcpinn_free_classical_d2_a0.4_k0.5_rt1.5_s50000_unb.npz (+ _vs_reference.npz)
+    DIM = 100, GAMMA = 1       mcfpinn/results/mcpinn_free_classical_d100_a0.4_k0.5_rt1.5_s50000_unb.npz
+    DIM = 500, GAMMA = 1       mcfpinn/results/mcpinn_free_classical_d500_a0.4_k0.5_rt1.5_s50000_unb.npz
+
+
+== Section 3.4: manufactured solutions, kappa = 0.5 (Tables 1, 4, 5 and 11; Figures 21-30) ==
+
+NQ = 128 for d = 1000: 128 instead of 64 quadrature nodes for the exact chemical concentration of the test.  With
+64 nodes the check of the exact solution before training fails in d = 1000 and the script stops.
+
+run.py
+    DIM = 1,    TEST = "smooth"                results/ks_smooth_frac0.75_d1_a0.4_k0.5_s50000_rt1.5_hardic.npz      (about 2.1 h)
+    DIM = 100,  TEST = "smooth"                results/ks_smooth_frac0.75_d100_a0.4_k0.5_s50000_rt1.5_hardic.npz    (about 2.7 h)
+    DIM = 500,  TEST = "smooth"                results/ks_smooth_frac0.75_d500_a0.4_k0.5_s50000_rt1.5_hardic.npz    (about 3.3 h)
+    DIM = 1000, TEST = "smooth", NQ = 128      results/ks_smooth_frac0.75_d1000_a0.4_k0.5_s50000_rt1.5_hardic.npz   (about 3.6 h)
+    DIM = 1,    TEST = "singular"              results/ks_singular_frac0.75_d1_a0.4_k0.5_s50000_rt1.5_hardic.npz    (about 2.1 h)
+    DIM = 100,  TEST = "singular"              results/ks_singular_frac0.75_d100_a0.4_k0.5_s50000_rt1.5_hardic.npz  (about 2.6 h)
+    DIM = 500,  TEST = "singular"              results/ks_singular_frac0.75_d500_a0.4_k0.5_s50000_rt1.5_hardic.npz  (about 3.5 h)
+
+    the same seven runs with GAMMA = 1         results/ks_<test>_classical_d<dim>_a0.4_k0.5_s50000_rt1.5_hardic.npz
+
+Table 1 (constants of the forward process), Table 5 (chemotactic term) and Table 11 (cost) are read from the smooth
+test runs above.
+
+
+== Section 3.5: sum-of-exponentials approximation (Tables 6 and 7; Figures 31 and 32; Appendix F) ==
+
+No training.  tables.py prints Tables 6 and 7 (the row eps = 1e-3 of Table 6 is the SOE of Appendix F,
+N = 15); figures.py draws Figures 31 and 32 (seconds, CPU).
+
+
+== Section 3.6: dependence on alpha, kappa and gamma, smooth test, d = 100 (Tables 8, 9 and 10) ==
+
+run.py with DIM = 100, TEST = "smooth" and
+
+Table 8, order alpha (alpha = 0.4 is the run of Section 3.4)
+    ALPHA = 0.2                results/ks_smooth_frac0.75_d100_a0.2_k0.5_s50000_rt1.5_hardic.npz
+    ALPHA = 0.6                results/ks_smooth_frac0.75_d100_a0.6_k0.5_s50000_rt1.5_hardic.npz
+    ALPHA = 0.8                results/ks_smooth_frac0.75_d100_a0.8_k0.5_s50000_rt1.5_hardic.npz
+    ALPHA = 0.2, DELTA = 1e-4  results/ks_smooth_frac0.75_d100_a0.2_k0.5_delta0.0001_s50000_rt1.5_hardic.npz
+
+Table 9, chemotactic sensitivity kappa (kappa = 0.5 is the run of Section 3.4); about 2.3 h each
+    KAPPA = 0.25               results/ks_smooth_frac0.75_d100_a0.4_k0.25_s50000_rt1.5_hardic.npz
+    KAPPA = 1                  results/ks_smooth_frac0.75_d100_a0.4_k1_s50000_rt1.5_hardic.npz
+    KAPPA = 2                  results/ks_smooth_frac0.75_d100_a0.4_k2_s50000_rt1.5_hardic.npz
+
+Table 10, order gamma (gamma = 0.75 and gamma = 1 are the runs of Section 3.4)
+    GAMMA = 0.25               results/ks_smooth_frac0.25_d100_a0.4_k0.5_s50000_rt1.5_hardic.npz
+    GAMMA = 0.5                results/ks_smooth_frac0.5_d100_a0.4_k0.5_s50000_rt1.5_hardic.npz
+
+
+== Section 3.7: computational cost (Table 11) ==
+
+The time per iteration, the total time and the number of parameters are stored in the smooth test runs of
+Section 3.4 (d = 100, 500, 1000).
